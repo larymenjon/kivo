@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: #0a0b0f;
+  color: #fff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+#root {
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  display: block;
+  box-sizing: border-box;
+}
+
+.splash-phone,
+.onboarding-phone,
+.runner-phone,
+.login-phone,
+.home-phone {
+  animation: screen-enter 280ms ease-out both;
+}
+
+.feature-phone {
+  animation: screen-enter 280ms ease-out both;
+}
+
+@keyframes screen-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button:not(:disabled) {
+  transition: transform 140ms ease, filter 140ms ease, opacity 140ms ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(.97);
+  filter: brightness(1.08);
+}
+
+button:focus-visible {
+  outline: 2px solid #5cf79c;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
