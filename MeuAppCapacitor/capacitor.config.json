@@ -1,0 +1,5 @@
+{
+  "appId": "com.empresa.meuapp",
+  "appName": "MeuApp",
+  "webDir": "dist"
+}

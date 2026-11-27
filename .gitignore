@@ -1,0 +1,14 @@
+# Node and Vite output
+MeuAppCapacitor/node_modules/
+MeuAppCapacitor/dist/
+
+# Local credentials and machine-specific settings
+MeuAppCapacitor/.env
+MeuAppCapacitor/.env.*
+!MeuAppCapacitor/.env.example
+MeuAppCapacitor/android/local.properties
+
+# Android build output
+MeuAppCapacitor/android/.gradle/
+MeuAppCapacitor/android/**/build/
+MeuAppCapacitor/android/app/src/main/assets/public/
