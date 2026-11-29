@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { translateNode, useLocale } from '../i18n';
 import simbolo from '../assets/images/simbolo.svg';
 import locationPin from '../assets/images/location-pin.svg';
 import flame from '../assets/images/flame.svg';
@@ -11,13 +12,14 @@ const pages = [
 ];
 
 export default function Onboarding({ onComplete, initialPage = 0 }) {
+  const language = useLocale();
   const [currentPage, setCurrentPage] = useState(initialPage);
   const page = pages[currentPage];
   const next = () => {
     if (currentPage === pages.length - 1) onComplete?.(currentPage);
     else setCurrentPage((index) => index + 1);
   };
-  return (
+  return translateNode((
     <main className="onboarding-container">
       <section className="onboarding-phone" aria-label="Apresentação do Kivo">
         <header className="onboarding-header">
@@ -48,5 +50,5 @@ export default function Onboarding({ onComplete, initialPage = 0 }) {
         <div className="onboarding-home-indicator" />
       </section>
     </main>
-  );
+  ), language);
 }

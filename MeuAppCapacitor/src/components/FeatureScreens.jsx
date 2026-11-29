@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Localized, translateNode, translateText, useLocale } from '../i18n';
 import './FeatureScreens.css';
 
 function Glyph({ name, size = 22 }) {
@@ -14,11 +15,13 @@ function FeatureHeader({ title, onBack, action }) { return <header className="fe
 function Progress({ value, tone = 'mint' }) { return <div className={`feature-progress ${tone}`}><span style={{ width: `${Math.max(0, Math.min(100, value))}%` }}/></div>; }
 function HexBadge({ icon = 'cup', tone = 'mint', locked = false }) { return <span className={`hex-badge ${tone} ${locked ? 'locked' : ''}`}><span><Glyph name={locked ? 'lock' : icon} size={27}/></span></span>; }
 function FeatureTabs({ active = 'Metas', onNavigate = () => {} }) {
+  const language = useLocale();
   const tabs = [['Início', 'home', 'home'], ['Corridas', 'search', 'races'], ['Treinar', 'play', 'prepareWorkout'], ['Metas', 'target', 'goals'], ['Perfil', 'user', 'profile']];
-  return <nav className="feature-tabs">{tabs.map(([label, icon, destination]) => <button key={label} className={`${active === label ? 'active' : ''} ${label === 'Treinar' ? 'train' : ''}`} onClick={() => onNavigate(destination)}><Glyph name={icon}/>{label !== 'Treinar' && <small>{label}</small>}</button>)}</nav>;
+  return <nav className="feature-tabs">{tabs.map(([label, icon, destination]) => <button key={label} className={`${active === label ? 'active' : ''} ${label === 'Treinar' ? 'train' : ''}`} onClick={() => onNavigate(destination)}><Glyph name={icon}/>{label !== 'Treinar' && <small>{translateText(label, language)}</small>}</button>)}</nav>;
 }
 function Page({ children, title, onBack, action, tabs = false, tab = 'Metas', onNavigate, className = '' }) {
-  return <main className="feature-screen"><section className={`feature-phone ${className}`}><div className="feature-scroll"><FeatureHeader title={title} onBack={onBack} action={action}/>{children}</div>{tabs && <FeatureTabs active={tab} onNavigate={onNavigate}/>}<div className="feature-home-indicator"/></section></main>;
+  const language = useLocale();
+  return <main className="feature-screen"><section className={`feature-phone ${className}`}><div className="feature-scroll"><FeatureHeader title={translateText(title, language)} onBack={onBack} action={action}/>{translateNode(children, language)}</div>{tabs && <FeatureTabs active={tab} onNavigate={onNavigate}/>}<div className="feature-home-indicator"/></section></main>;
 }
 
 export function GoalsScreen({ onBack, onNavigate }) {
@@ -88,18 +91,20 @@ export function StatisticsScreen({ onBack }) {
   </Page>;
 }
 
-export function MyRacesScreen({ onBack, onNavigate }) {
+export function MyRacesScreen({ onBack, onNavigate, activeRaces = [] }) {
   const [tab, setTab] = useState('Próximas');
-  const [month, setMonth] = useState(9);
-  const monthName = new Intl.DateTimeFormat('pt-BR',{month:'long'}).format(new Date(2026,month,1));
-  const daysInMonth = new Date(2026,month+1,0).getDate();
-  const firstDay = new Date(2026,month,1).getDay();
-  const raceDays = tab === 'Próximas' ? [17,25] : [5,11];
+  const [month, setMonth] = useState(new Date().getMonth());
+  const year = new Date().getFullYear();
+  const monthName = new Intl.DateTimeFormat('pt-BR',{month:'long'}).format(new Date(year,month,1));
+  const daysInMonth = new Date(year,month+1,0).getDate();
+  const firstDay = new Date(year,month,1).getDay();
+  const raceDays = tab === 'Próximas' ? activeRaces.map((race) => new Date(race.date)).filter((date) => date.getFullYear() === year && date.getMonth() === month).map((date) => date.getDate()) : [5,11];
   return <Page title="Minhas corridas" onBack={onBack} tabs tab="Corridas" onNavigate={onNavigate} className="my-races-page" action={<button className="round-action" onClick={() => onNavigate('races')} aria-label="Adicionar corrida"><Glyph name="plus"/></button>}>
     <div className="my-races-switch">{['Próximas','Concluídas'].map((value)=><button key={value} className={tab===value?'selected':''} onClick={()=>setTab(value)}>{value}</button>)}</div>
-    <section className="calendar-card"><div className="calendar-heading"><strong>{monthName} 2026</strong><span><button aria-label="Mês anterior" onClick={()=>setMonth((m)=>(m+11)%12)}><Glyph name="back"/></button><button aria-label="Próximo mês" onClick={()=>setMonth((m)=>(m+1)%12)}><Glyph name="chevron"/></button></span></div><div className="calendar-grid">{['D','S','T','Q','Q','S','S'].map((day,index)=><small key={`${day}-${index}`}>{day}</small>)}{Array.from({length:firstDay},(_,i)=><i key={`blank-${i}`}/>)}{Array.from({length:daysInMonth},(_,i)=>{const day=i+1;return <button key={day} className={`${raceDays.includes(day)?'has-race':''} ${day===17&&month===9?'selected-day':''}`} onClick={()=>{}}>{day}{raceDays.includes(day)&&<i/>}</button>})}</div></section>
-    <div className="upcoming-races-title"><strong>{tab==='Próximas'?'Próximas largadas':'Corridas concluídas'}</strong><small>{tab==='Próximas'?'2 provas':'14 provas'}</small></div>
-    {(tab==='Próximas'?[['17','OUT','Meia Maratona de SP','21K · faltam 12 dias'],['25','OUT','Corrida Noturna 10K','10K · faltam 20 dias']]:[['5','OUT','Corrida da manhã','8,02 km · 5K'],['11','SET','São Silvestre treino','15K']]).map(([date,mon,name,detail])=><button className="my-race-row" key={name} onClick={()=>onNavigate('countdown')}><span><strong>{date}</strong><small>{mon}</small></span><i><strong>{name}</strong><small>{detail}</small></i><Glyph name="chevron"/></button>)}
+    <section className="calendar-card"><div className="calendar-heading"><strong>{monthName} {year}</strong><span><button aria-label="Mês anterior" onClick={()=>setMonth((m)=>(m+11)%12)}><Glyph name="back"/></button><button aria-label="Próximo mês" onClick={()=>setMonth((m)=>(m+1)%12)}><Glyph name="chevron"/></button></span></div><div className="calendar-grid">{['D','S','T','Q','Q','S','S'].map((day,index)=><small key={`${day}-${index}`}>{day}</small>)}{Array.from({length:firstDay},(_,i)=><i key={`blank-${i}`}/>)}{Array.from({length:daysInMonth},(_,i)=>{const day=i+1;return <button key={day} className={`${raceDays.includes(day)?'has-race':''}`} onClick={()=>{}}>{day}{raceDays.includes(day)&&<i/>}</button>})}</div></section>
+    <div className="upcoming-races-title"><strong>{tab==='Próximas'?'Próximas largadas':'Corridas concluídas'}</strong><small>{tab==='Próximas'?`${activeRaces.length} provas`:'14 provas'}</small></div>
+    {tab==='Próximas' ? activeRaces.map((race) => { const date = new Date(race.date); return <button className="my-race-row" key={race.id} onClick={()=>onNavigate('countdown')}><span><strong>{Number.isNaN(date.getTime())?'—':date.getDate()}</strong><small>{Number.isNaN(date.getTime())?'':date.toLocaleString(undefined,{month:'short'})}</small></span><i><strong>{race.name}</strong><small>{race.distance || race.distances?.[0] || 'Prova'}</small></i><Glyph name="chevron"/></button>; }) : [['5','OUT','Corrida da manhã','8,02 km · 5K'],['11','SET','São Silvestre treino','15K']].map(([date,mon,name,detail])=><button className="my-race-row" key={name} onClick={()=>onNavigate('countdown')}><span><strong>{date}</strong><small>{mon}</small></span><i><strong>{name}</strong><small>{detail}</small></i><Glyph name="chevron"/></button>)}
+    {tab==='Próximas' && activeRaces.length===0 && <p className="empty-races-note">Ainda não há provas ativas. <button onClick={()=>onNavigate('races')}>Buscar provas</button></p>}
   </Page>;
 }
 
@@ -125,11 +130,11 @@ export function RaceDayScreen({ onBack, onNavigate }) {
   </Page>;
 }
 
-export function PrepareWorkoutScreen({ onBack, onStart }) {
+export function PrepareWorkoutScreen({ onBack, onStart, isPro = false, onProFeature = () => {} }) {
   const [type,setType]=useState('Distância');const [distance,setDistance]=useState(8);const [voice,setVoice]=useState(true);const [gps,setGps]=useState('Forte');
   const types=[['Livre','Sem meta, só correr','route'],['Distância','Meta em km','energy'],['Tempo','Meta em minutos','clock'],['Intervalado','Tiros e descanso','flame']];
   return <Page title="Novo treino" onBack={onBack} className="prepare-workout-page">
-    <div className="workout-type-grid">{types.map(([name,detail,icon])=><button key={name} className={type===name?'selected':''} onClick={()=>setType(name)}><i><Glyph name={icon}/></i><strong>{name}</strong><small>{detail}</small></button>)}</div>
+    <div className="workout-type-grid">{types.map(([name,detail,icon])=><button key={name} className={type===name?'selected':''} onClick={()=>name==='Intervalado'&&!isPro?onProFeature('intervalTraining'):setType(name)}><i><Glyph name={icon}/></i><strong>{name}{name==='Intervalado'&&!isPro?' · Pro':''}</strong><small>{detail}</small></button>)}</div>
     <section className="workout-settings"><div className="workout-distance-setting"><span><small>Distância alvo</small><strong>{distance.toFixed(1).replace('.',',')} <i>km</i></strong></span><div><button aria-label="Diminuir distância" onClick={()=>setDistance((n)=>Math.max(1,n-1))}><Glyph name="minus"/></button><button aria-label="Aumentar distância" onClick={()=>setDistance((n)=>n+1)}><Glyph name="plus"/></button></div></div><div className="workout-pace-setting"><span><strong>Pace alvo</strong><small>Aviso se ficar 15” acima</small></span><b>5’30” /km</b></div></section>
     <section className="workout-options"><div><i><Glyph name="gps"/></i><span><strong>Sinal de GPS</strong><small>Pronto para gravar</small></span><b className="gps-state" onClick={()=>setGps(gps==='Forte'?'Buscando':'Forte')}>● {gps}</b></div><div><i><Glyph name="speaker"/></i><span><strong>Aviso de pace por voz</strong><small>A cada 1 km</small></span><button className={`toggle ${voice?'on':''}`} onClick={()=>setVoice((value)=>!value)} aria-label="Alternar aviso por voz"><i/></button></div><div><i><Glyph name="music"/></i><span><strong>Música</strong><small>Conecte seu app de música</small></span><button className="connect-music">Conectar</button></div></section>
     <button className="launch-workout" onClick={()=>onStart({type,distance})}><Glyph name="play"/><strong>Largar</strong></button>
@@ -141,7 +146,7 @@ export function LiveWorkoutScreen({ onFinish }) {
   useEffect(()=>{if(paused)return undefined;const timer=window.setInterval(()=>setSeconds((value)=>value+1),1000);return()=>window.clearInterval(timer)},[paused]);
   const clock=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;
   const getLocation=()=>navigator.geolocation?.getCurrentPosition(({coords})=>setPosition(`${coords.latitude.toFixed(3)}, ${coords.longitude.toFixed(3)}`),()=>setPosition('GPS indisponível'),{enableHighAccuracy:true,timeout:8000});
-  return <main className="feature-screen"><section className="feature-phone live-workout-page"><div className="live-topline"><span><i/> Gravando · meta 8 km</span><button onClick={()=>setLocked((value)=>!value)} aria-label="Bloquear tela"><Glyph name="lock"/></button></div><div className="live-time"><small>Tempo</small><strong>{clock}</strong></div><div className="live-progress"><Progress value={68}/><div><span>5,48 km</span><small>68%</small><span>8,00 km</span></div></div><div className="live-stats-grid"><article><small>Distância</small><strong>5,48 <i>km</i></strong></article><article><small>Pace atual</small><strong>5’42” <i>/km</i></strong></article><article><small>Pace médio</small><strong>5’53” <i>/km</i></strong></article><article><small>Batimentos</small><strong>156 <i>bpm</i></strong></article></div><button className="live-map" onClick={getLocation} aria-label="Atualizar localização"><div/><svg viewBox="0 0 350 130"><path d="M20 110 50 62 117 55 144 34 171 65 230 72 275 42 330 48"/></svg><span>{position || 'Toque para localizar'}</span></button><div className="live-controls"><button className={locked?'locked':''} onClick={()=>setLocked((value)=>!value)}><Glyph name="lock"/></button><button className="pause-control" onClick={()=>setPaused((value)=>!value)}><Glyph name={paused?'play':'pause'} size={24}/></button><button className="finish-control" onClick={onFinish}><Glyph name="stop"/></button></div><div className="feature-home-indicator"/></section></main>;
+  return <Localized><main className="feature-screen"><section className="feature-phone live-workout-page"><div className="live-topline"><span><i/> Gravando · meta 8 km</span><button onClick={()=>setLocked((value)=>!value)} aria-label="Bloquear tela"><Glyph name="lock"/></button></div><div className="live-time"><small>Tempo</small><strong>{clock}</strong></div><div className="live-progress"><Progress value={68}/><div><span>5,48 km</span><small>68%</small><span>8,00 km</span></div></div><div className="live-stats-grid"><article><small>Distância</small><strong>5,48 <i>km</i></strong></article><article><small>Pace atual</small><strong>5’42” <i>/km</i></strong></article><article><small>Pace médio</small><strong>5’53” <i>/km</i></strong></article><article><small>Batimentos</small><strong>156 <i>bpm</i></strong></article></div><button className="live-map" onClick={getLocation} aria-label="Atualizar localização"><div/><svg viewBox="0 0 350 130"><path d="M20 110 50 62 117 55 144 34 171 65 230 72 275 42 330 48"/></svg><span>{position || 'Toque para localizar'}</span></button><div className="live-controls"><button className={locked?'locked':''} onClick={()=>setLocked((value)=>!value)}><Glyph name="lock"/></button><button className="pause-control" onClick={()=>setPaused((value)=>!value)}><Glyph name={paused?'play':'pause'} size={24}/></button><button className="finish-control" onClick={onFinish}><Glyph name="stop"/></button></div><div className="feature-home-indicator"/></section></main></Localized>;
 }
 
 export function WorkoutSummaryScreen({ onBack, onAchievement, onShare }) {
@@ -156,7 +161,7 @@ export function WorkoutSummaryScreen({ onBack, onAchievement, onShare }) {
 }
 
 export function MedalUnlockedScreen({ onClose, onShare }) {
-  return <main className="feature-screen"><section className="feature-phone medal-unlocked-page"><div className="medal-glow"/><HexBadge icon="cup" tone="gold"/><span className="unlocked-label">Conquista desbloqueada</span><h1>Novo recorde nos 5K</h1><p>26:41, 32 segundos mais rápida que o seu recorde anterior.</p><strong className="xp-pill">+150 XP</strong><div className="medal-actions"><button className="feature-primary" onClick={onShare}><Glyph name="share"/>Compartilhar conquista</button><button onClick={onClose}>Agora não</button></div><div className="feature-home-indicator"/></section></main>;
+  return <Localized><main className="feature-screen"><section className="feature-phone medal-unlocked-page"><div className="medal-glow"/><HexBadge icon="cup" tone="gold"/><span className="unlocked-label">Conquista desbloqueada</span><h1>Novo recorde nos 5K</h1><p>26:41, 32 segundos mais rápida que o seu recorde anterior.</p><strong className="xp-pill">+150 XP</strong><div className="medal-actions"><button className="feature-primary" onClick={onShare}><Glyph name="share"/>Compartilhar conquista</button><button onClick={onClose}>Agora não</button></div><div className="feature-home-indicator"/></section></main></Localized>;
 }
 
 export function WidgetsPreviewScreen({ onBack }) {

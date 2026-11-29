@@ -2,16 +2,18 @@ import escrita from '../assets/images/escrita.svg';
 import globe from '../assets/images/globe.svg';
 import arrowDown from '../assets/images/arrow-down.svg';
 import homeIndicator from '../assets/images/home-indicator.svg';
+import { translateNode, useLocale } from '../i18n';
 import './SplashScreen.css';
 
 export default function SplashScreen({ onStart }) {
-  return (
+  const language = useLocale();
+  return translateNode((
     <main className="splash-container">
       <section className="splash-phone" aria-label="Kivo">
         <div className="splash-glow" />
         <div className="language-pill">
           <img src={globe} alt="" className="flag" />
-          <span className="lang-text">PT</span>
+          <span className="lang-text">{language === 'en' ? 'EN' : 'PT'}</span>
           <img src={arrowDown} alt="" className="arrow" />
         </div>
         <div className="hero-content">
@@ -30,5 +32,5 @@ export default function SplashScreen({ onStart }) {
         <div className="splash-home-indicator"><img src={homeIndicator} alt="" /></div>
       </section>
     </main>
-  );
+  ), language);
 }

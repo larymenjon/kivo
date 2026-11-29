@@ -1,4 +1,5 @@
 import simbolo from '../assets/images/simbolo.svg';
+import { translateNode, useLocale } from '../i18n';
 import './LoginScreen.css';
 
 function BackIcon() {
@@ -14,7 +15,8 @@ function LockIcon() {
 }
 
 export default function LoginScreen({ onBack, onLogin }) {
-  return (
+  const language = useLocale();
+  return translateNode((
     <main className="login-screen">
       <section className="login-phone" aria-label="Entrar no Kivo">
         <button className="login-back" aria-label="Voltar" onClick={onBack}><BackIcon /></button>
@@ -36,5 +38,5 @@ export default function LoginScreen({ onBack, onLogin }) {
         <div className="login-home-indicator" />
       </section>
     </main>
-  );
+  ), language);
 }

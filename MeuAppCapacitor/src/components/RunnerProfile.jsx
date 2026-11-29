@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { translateNode, useLocale } from '../i18n';
 import './RunnerProfile.css';
 
 const levels = [
@@ -13,6 +14,7 @@ function BackIcon() {
 }
 
 export default function RunnerProfile({ onBack, onComplete, initialCity = 'São Paulo, SP' }) {
+  const language = useLocale();
   const [level, setLevel] = useState('Intermediária');
   const [selectedDistances, setSelectedDistances] = useState(['10K', '21K']);
   const [weeklyGoal, setWeeklyGoal] = useState(20);
@@ -22,7 +24,7 @@ export default function RunnerProfile({ onBack, onComplete, initialCity = 'São 
     selected.includes(distance) ? selected.filter((item) => item !== distance) : [...selected, distance]
   ));
 
-  return (
+  return translateNode((
     <main className="runner-screen">
       <section className="runner-phone" aria-label="Perfil do corredor">
         <button className="runner-back" aria-label="Voltar" onClick={onBack}><BackIcon /></button>
@@ -58,5 +60,5 @@ export default function RunnerProfile({ onBack, onComplete, initialCity = 'São 
         <div className="runner-home-indicator" />
       </section>
     </main>
-  );
+  ), language);
 }

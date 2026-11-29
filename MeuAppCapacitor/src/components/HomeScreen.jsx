@@ -39,14 +39,14 @@ function Icon({ name, size = 20 }) {
   return <svg className={`home-icon home-icon-${name}`} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
 
-function homeRaceDate(date) {
+function homeRaceDate(date, language) {
   if (!date) return 'Data a confirmar';
-  return new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short' }).format(new Date(`${date}T12:00:00`)).replace('.', '');
+  return new Intl.DateTimeFormat(language === 'en' ? 'en-US' : 'pt-BR', { day: 'numeric', month: 'short' }).format(new Date(`${date}T12:00:00`)).replace('.', '');
 }
 
-export default function HomeScreen({ upcomingRace = null, city = 'São Paulo, SP', onBrowseRaces, onNavigate = () => {} }) {
+export default function HomeScreen({ upcomingRace = null, city = 'São Paulo, SP', language = 'pt', onBrowseRaces, onNavigate = () => {} }) {
   const [showAll, setShowAll] = useState(false);
-  const [activeTab, setActiveTab] = useState('Início');
+  const [activeTab, setActiveTab] = useState(language === 'en' ? 'Home' : 'Início');
   const [nearbyRaces, setNearbyRaces] = useState([]);
 
   useEffect(() => {
@@ -59,68 +59,68 @@ export default function HomeScreen({ upcomingRace = null, city = 'São Paulo, SP
 
   return (
     <main className="home-screen">
-      <section className="home-phone" aria-label="Início do Kivo">
+      <section className="home-phone" aria-label={language === 'en' ? 'Kivo home' : 'Início do Kivo'}>
         <div className="home-content">
           <header className="home-header">
             <div className="home-avatar">AS</div>
-            <div className="home-greeting"><strong>Bom dia, Ana</strong><span>Segunda, 5 de outubro</span></div>
-            <button className="home-header-icon" aria-label="Amigos"><Icon name="people" size={21}/></button>
-            <button className="home-header-icon" aria-label="Notificações"><Icon name="bell" size={20}/></button>
+            <div className="home-greeting"><strong>{language === 'en' ? 'Good morning, Ana' : 'Bom dia, Ana'}</strong><span>{language === 'en' ? 'Monday, October 5' : 'Segunda, 5 de outubro'}</span></div>
+            <button className="home-header-icon" aria-label={language === 'en' ? 'Squad' : 'Amigos'} onClick={() => onNavigate('feed')}><Icon name="people" size={21}/></button>
+            <button className="home-header-icon" aria-label={language === 'en' ? 'Notifications' : 'Notificações'}><Icon name="bell" size={20}/></button>
           </header>
 
           {upcomingRace ? <section className="next-race-card">
             <div className="race-stripes" />
             <svg className="race-route" viewBox="0 0 350 220" preserveAspectRatio="none" aria-hidden="true"><path d="M8 172C62 120 88 146 132 128s58-41 79-38 29 35 51 20 27-57 52-72 24 5 34 22"/></svg>
             <div className="race-card-content">
-              <div className="race-topline"><span className="next-race-label"><Icon name="flame" size={14}/>Próxima largada</span><button aria-label="Ver próxima largada"><Icon name="chevron" size={19}/></button></div>
+              <div className="race-topline"><span className="next-race-label"><Icon name="flame" size={14}/>{language === 'en' ? 'Next race' : 'Próxima largada'}</span><button aria-label={language === 'en' ? 'View next race' : 'Ver próxima largada'}><Icon name="chevron" size={19}/></button></div>
               <h1>Meia Maratona de SP</h1>
-              <p>17 out · 06:30 · Ibirapuera · 21K</p>
+              <p>{language === 'en' ? 'Oct 17 · 6:30 AM · Ibirapuera · 21K' : '17 out · 06:30 · Ibirapuera · 21K'}</p>
               <div className="race-countdown"><span>12<small> dias</small></span><b>:</b><span>04<small> h</small></span><b>:</b><span>33<small> min</small></span></div>
             </div>
           </section> : <section className="no-race-card">
             <span className="no-race-icon"><Icon name="calendar" size={24}/></span>
-            <h1>Nenhuma largada marcada</h1>
-            <p>Ache uma corrida nas suas datas livres e o Kivo começa a contagem até o dia da prova.</p>
-            <button className="find-races-button" onClick={onBrowseRaces}><Icon name="search" size={21}/>Buscar corridas</button>
+            <h1>{language === 'en' ? 'No upcoming races' : 'Nenhuma largada marcada'}</h1>
+            <p>{language === 'en' ? 'Find a race that fits your schedule and Kivo will count down to race day.' : 'Ache uma corrida nas suas datas livres e o Kivo começa a contagem até o dia da prova.'}</p>
+            <button className="find-races-button" onClick={onBrowseRaces}><Icon name="search" size={21}/>{language === 'en' ? 'Find races' : 'Buscar corridas'}</button>
           </section>}
 
           {upcomingRace && <section className="daily-stats" aria-label="Resumo de hoje">
-            <article><span>Distância</span><strong>18,4 <small>km</small></strong></article>
-            <article><span>Tempo</span><strong>1h52</strong></article>
+            <article><span>{language === 'en' ? 'Distance' : 'Distância'}</span><strong>{language === 'en' ? '18.4' : '18,4'} <small>km</small></strong></article>
+            <article><span>{language === 'en' ? 'Time' : 'Tempo'}</span><strong>1h52</strong></article>
             <article><span>Pace</span><strong>6'05'' <small>/km</small></strong></article>
           </section>}
 
           {!upcomingRace && <>
-            <div className="nearby-heading"><h2>Perto de você</h2><button onClick={onBrowseRaces}>Ver todas</button></div>
+            <div className="nearby-heading"><h2>{language === 'en' ? 'Near you' : 'Perto de você'}</h2><button onClick={onBrowseRaces}>{language === 'en' ? 'See all' : 'Ver todas'}</button></div>
             <section className="nearby-races" aria-label="Corridas próximas">
               {nearbyRaces.slice(0, 2).map((race) => <article className="nearby-race-card" key={race.id}>
                 <div className={`nearby-race-art ${race.tone || 'green'}`}>
                   <div className="race-art-stripes" />
                   <svg viewBox="0 0 230 120" preserveAspectRatio="none" aria-hidden="true"><path d="M8 94C40 55 62 70 88 65s35-42 61-27 31 27 48 3 21-26 37-12"/></svg>
                 </div>
-                <div className="nearby-race-copy"><strong>{race.name}</strong><small>{homeRaceDate(race.date)} · {race.venue}</small></div>
+                <div className="nearby-race-copy"><strong>{race.name}</strong><small>{homeRaceDate(race.date, language)} · {race.venue}</small></div>
               </article>)}
             </section>
           </>}
 
           <section className="weekly-card">
             <div className="weekly-ring"><div><strong>92%</strong></div></div>
-            <div className="weekly-copy"><span>Meta da semana</span><strong>18,4 <small>de 20 km</small></strong><p>Faltam 1,6 km. Um trote leve fecha a semana.</p></div>
+            <div className="weekly-copy"><span>{language === 'en' ? 'Weekly goal' : 'Meta da semana'}</span><strong>{language === 'en' ? '18.4' : '18,4'} <small>{language === 'en' ? 'of 20 km' : 'de 20 km'}</small></strong><p>{language === 'en' ? '1.6 km to go. An easy run will wrap up the week.' : 'Faltam 1,6 km. Um trote leve fecha a semana.'}</p></div>
           </section>
 
-          {upcomingRace && <button className="start-workout" onClick={() => onNavigate('prepareWorkout')}><Icon name="play" size={21}/>Iniciar treino</button>}
+          {upcomingRace && <button className="start-workout" onClick={() => onNavigate('prepareWorkout')}><Icon name="play" size={21}/>{language === 'en' ? 'Start workout' : 'Iniciar treino'}</button>}
 
-          {upcomingRace && <><div className="activity-heading"><h2>Últimas atividades</h2><button onClick={() => setShowAll((visible) => !visible)}>{showAll ? 'Ver menos' : 'Ver tudo'}</button></div>
+          {upcomingRace && <><div className="activity-heading"><h2>{language === 'en' ? 'Recent activity' : 'Últimas atividades'}</h2><button onClick={() => setShowAll((visible) => !visible)}>{showAll ? (language === 'en' ? 'See less' : 'Ver menos') : (language === 'en' ? 'See all' : 'Ver tudo')}</button></div>
           <section className="activity-list" aria-label="Últimas atividades">
-            <article className="activity-item"><span className="activity-icon"><Icon name="route" size={20}/></span><span className="activity-copy"><strong>Corrida da manhã</strong><small>Hoje · 18,4 km</small></span><span className="activity-pace">5'53''</span></article>
+            <article className="activity-item"><span className="activity-icon"><Icon name="route" size={20}/></span><span className="activity-copy"><strong>{language === 'en' ? 'Morning run' : 'Corrida da manhã'}</strong><small>{language === 'en' ? 'Today · 18.4 km' : 'Hoje · 18,4 km'}</small></span><span className="activity-pace">5'53''</span></article>
             {showAll && <><article className="activity-item"><span className="activity-icon"><Icon name="route" size={20}/></span><span className="activity-copy"><strong>Treino leve</strong><small>Ontem · 6,2 km</small></span><span className="activity-pace">6'18''</span></article><article className="activity-item"><span className="activity-icon"><Icon name="route" size={20}/></span><span className="activity-copy"><strong>Longão de domingo</strong><small>Dom · 14 km</small></span><span className="activity-pace">6'02''</span></article></>}
           </section>
           </>}
         </div>
 
-        <nav className="home-tab-bar" aria-label="Navegação principal">
-          {[['Início', 'home'], ['Corridas', 'search'], ['Treinar', 'play'], ['Metas', 'target'], ['Perfil', 'user']].map(([label, icon]) => <button key={label} className={`home-tab ${activeTab === label ? 'active' : ''} ${label === 'Treinar' ? 'train-tab' : ''}`} onClick={() => label === 'Início' ? setActiveTab(label) : label === 'Corridas' ? onBrowseRaces?.() : onNavigate(label === 'Treinar' ? 'prepareWorkout' : label === 'Metas' ? 'goals' : 'profile')} aria-label={label}>
-            <span className="tab-icon"><Icon name={icon} size={label === 'Treinar' ? 25 : 21}/></span>{label !== 'Treinar' && <small>{label}</small>}
+        <nav className="home-tab-bar" aria-label={language === 'en' ? 'Main navigation' : 'Navegação principal'}>
+          {[[language === 'en' ? 'Home' : 'Início', 'home'], [language === 'en' ? 'Races' : 'Corridas', 'search'], [language === 'en' ? 'Train' : 'Treinar', 'play'], [language === 'en' ? 'Goals' : 'Metas', 'target'], [language === 'en' ? 'Profile' : 'Perfil', 'user']].map(([label, icon]) => <button key={label} className={`home-tab ${activeTab === label ? 'active' : ''} ${label === (language === 'en' ? 'Train' : 'Treinar') ? 'train-tab' : ''}`} onClick={() => label === (language === 'en' ? 'Home' : 'Início') ? setActiveTab(label) : label === (language === 'en' ? 'Races' : 'Corridas') ? onBrowseRaces?.() : onNavigate(label === (language === 'en' ? 'Train' : 'Treinar') ? 'prepareWorkout' : label === (language === 'en' ? 'Goals' : 'Metas') ? 'goals' : 'profile')} aria-label={label}>
+            <span className="tab-icon"><Icon name={icon} size={label === (language === 'en' ? 'Train' : 'Treinar') ? 25 : 21}/></span>{label !== (language === 'en' ? 'Train' : 'Treinar') && <small>{label}</small>}
           </button>)}
         </nav>
         <div className="home-indicator" />
