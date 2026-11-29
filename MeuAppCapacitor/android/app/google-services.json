@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "717158731054",
+    "project_id": "kivo-65bb3",
+    "storage_bucket": "kivo-65bb3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:717158731054:android:fffdbb077075c87c48febf",
+        "android_client_info": {
+          "package_name": "com.azaria.kivo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDn9mK0WR6L_kHC5kkBLgGilPWy5V8yf30"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

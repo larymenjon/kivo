@@ -1,4 +1,4 @@
-package com.empresa.meuapp;
+package com.azaria.kivo;
 
 import com.getcapacitor.BridgeActivity;
 
