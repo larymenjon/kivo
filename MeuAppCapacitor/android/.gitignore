@@ -54,14 +54,20 @@ captures/
 
 # Keystore files
 # Uncomment the following lines if you do not want to check your keystore files in.
-#*.jks
-#*.keystore
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+**/*service-account*.json
+**/*service_account*.json
 
 # External native build folder generated in Android Studio 2.2 and later
 .externalNativeBuild
 .cxx/
 
-# Google Services (e.g. APIs or Firebase)
+# Firebase client configuration is public app metadata; committed for the Android build.
 # google-services.json
 
 # Freeline
