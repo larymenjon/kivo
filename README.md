@@ -22,7 +22,7 @@ O Kivo é um app de corrida em desenvolvimento, feito para ajudar corredores a e
 
 ## Executar localmente
 
-Requisitos: Node.js e npm. Para compilar ou executar a versão Android, instale também o Android Studio e o Android SDK.
+Requisitos: Node.js 24.12 ou mais recente e npm. Para compilar ou executar a versão Android, instale também o Android Studio e o Android SDK.
 
 ```bash
 cd MeuAppCapacitor
@@ -87,6 +87,20 @@ VITE_RACE_EVENTS_API_URL=
 ## Segurança e privacidade
 
 Consulte [SEGURANCA_E_PRIVACIDADE.md](SEGURANCA_E_PRIVACIDADE.md) para o inventário de dados observado no código, os controles atuais e as pendências antes de um lançamento. O app ainda não implementa autenticação real, armazenamento de contas, exportação/exclusão de dados ou backend.
+
+O protótipo também inclui telas de perfil, configurações, seleção de idioma, feed de atividades, trajeto público e editor de card de treino. Português (Brasil) e inglês podem ser alternados em **Perfil → Configurações → Idioma**; a escolha fica salva localmente no dispositivo.
+
+## Firebase
+
+O app inicializa Firebase Web a partir das variáveis `VITE_FIREBASE_*` do arquivo `.env.local`. Para uso local, copie `.env.example` para `.env.local`; a configuração web identifica o projeto e é pública no bundle. Restrinja a chave no Google Cloud/Firebase para APIs e domínios usados pelo app. Regras de Firebase e App Check devem proteger os dados caso serviços como Authentication, Firestore ou Storage sejam adicionados.
+
+No app Web, Firebase Analytics fica desligado até a pessoa ativar **Métricas de uso** em **Perfil → Configurações → Privacidade**; a escolha pode ser revogada ali. No Android, o SDK nativo está incluído, mas sua coleta permanece desativada por padrão no Manifest. O controle de consentimento atual ainda não altera o SDK nativo.
+
+No Android, `google-services.json` configura o pacote Firebase `com.azaria.kivo`; as dependências usam o Firebase BoM 35.2.0 e Analytics.
+
+## Monetização
+
+Planos Free/Pro, gatilhos do paywall e arquitetura de entitlement: [MONETIZACAO.md](MONETIZACAO.md).
 
 ## Contribuições
 
