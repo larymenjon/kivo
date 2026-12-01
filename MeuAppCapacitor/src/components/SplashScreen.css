@@ -1,13 +1,14 @@
-.splash-container{width:100%;height:100dvh;background:#090a0e;display:grid;place-items:center;overflow:hidden}
-.splash-phone{position:relative;width:min(100vw,393px);height:min(100dvh,852px);min-height:600px;background:#090a0e;border-radius:40px;overflow:hidden;box-sizing:border-box}
-.splash-glow{position:absolute;width:520px;height:470px;left:50%;top:155px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(17,175,125,.22),rgba(9,10,14,0) 67%);pointer-events:none;animation:glow-breathe 4s ease-in-out 700ms infinite alternate}
-.language-pill{position:absolute;right:20px;top:56px;height:34px;padding:0 12px;display:flex;align-items:center;gap:6px;background:#14161b;border:1px solid #262a33;border-radius:999px;z-index:1}
-.flag{width:16px;height:16px;object-fit:contain;filter:brightness(0) saturate(100%) invert(78%) sepia(56%) saturate(655%) hue-rotate(91deg) brightness(104%)}
-.lang-text{color:#fff;font-size:13px;font-weight:500}.arrow{width:14px;height:14px;opacity:.8}
-.hero-content{position:absolute;left:20px;right:20px;top:29.5%;display:flex;flex-direction:column;align-items:center;gap:22px;z-index:1}
-.splash-symbol{width:132.72px;height:117.6px;overflow:visible;filter:drop-shadow(0 0 14px rgba(20,240,198,.12))}.k-mark-blade{opacity:0;transform-box:fill-box;transform-origin:left center;animation:k-blade-arrive .48s cubic-bezier(.2,.8,.2,1) .12s both}.k-mark-upper{opacity:0;transform-box:fill-box;transform-origin:left bottom;animation:k-wing-arrive .52s cubic-bezier(.16,.86,.25,1) .25s both}.k-mark-lower{opacity:0;transform-box:fill-box;transform-origin:left top;animation:k-wing-arrive .52s cubic-bezier(.16,.86,.25,1) .38s both}.splash-wordmark{width:192px;height:40.32px;object-fit:contain;opacity:0;animation:fade-rise .48s ease-out .5s both}.tagline{color:#8b909c;font-size:16px;font-weight:400;text-align:center;margin:-1px 0 0;white-space:nowrap;opacity:0;animation:fade-rise .48s ease-out .66s both}
-.bottom-actions{position:absolute;left:20px;right:20px;bottom:62px;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:1;opacity:0;animation:fade-rise .48s ease-out .45s both}
-.start-btn{width:100%;height:56px;border:0;border-radius:999px;background:linear-gradient(100deg,#14f0c6,#5cf79c);color:#06130e;font:500 16px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;cursor:pointer}.login-link{border:0;padding:0;background:none;color:#5cf79c;font:500 14px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;cursor:pointer}
+/* Splash. Figma página 05, nó 23:2 (393 x 852) */
+.splash-container{width:100%;height:100dvh;background:var(--kivo-fundo);display:grid;place-items:center;overflow:hidden}
+.splash-phone{position:relative;width:min(100vw,393px);height:min(100dvh,852px);min-height:600px;background:var(--kivo-fundo);border-radius:44px;overflow:hidden;box-sizing:border-box}
+.splash-glow{position:absolute;width:620px;height:460px;left:50%;margin-left:-310px;top:120px;background:radial-gradient(ellipse closest-side,rgba(46,237,168,.26),rgba(46,237,168,0) 100%);pointer-events:none;animation:glow-breathe 4s ease-in-out 700ms infinite alternate}
+.language-pill{position:absolute;right:20px;top:56px;padding:8px 12px;display:flex;align-items:center;gap:6px;background:var(--kivo-superficie-1);border:1px solid var(--kivo-borda);border-radius:999px;z-index:1}
+.flag{width:16px;height:16px;flex:none}
+.lang-text{color:#fff;font-size:13px;font-weight:600}.arrow{width:14px;height:14px;flex:none}
+.hero-content{position:absolute;left:20px;right:20px;top:250px;display:flex;flex-direction:column;align-items:center;gap:28px;z-index:1}
+.splash-symbol{width:132.72px;height:117.6px;overflow:visible;filter:drop-shadow(0 0 14px rgba(20,240,198,.12))}.k-mark-blade{opacity:0;transform-box:fill-box;transform-origin:left center;animation:k-blade-arrive .48s cubic-bezier(.2,.8,.2,1) .12s both}.k-mark-upper{opacity:0;transform-box:fill-box;transform-origin:left bottom;animation:k-wing-arrive .52s cubic-bezier(.16,.86,.25,1) .25s both}.k-mark-lower{opacity:0;transform-box:fill-box;transform-origin:left top;animation:k-wing-arrive .52s cubic-bezier(.16,.86,.25,1) .38s both}.splash-wordmark{width:192px;height:40.32px;object-fit:contain;opacity:0;animation:fade-rise .48s ease-out .5s both}.tagline{color:var(--kivo-texto-2);font-size:17px;font-weight:400;text-align:center;margin:0;white-space:nowrap;opacity:0;animation:fade-rise .48s ease-out .66s both}
+.bottom-actions{position:absolute;left:20px;right:20px;bottom:64px;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:1;opacity:0;animation:fade-rise .48s ease-out .45s both}
+.start-btn{width:100%;height:56px;border:0;border-radius:999px;background:var(--kivo-gradiente);color:var(--kivo-texto-no-verde);font:600 17px var(--font-kivo);cursor:pointer}.login-link{border:0;padding:0;background:none;color:var(--kivo-verde);font:600 15px var(--font-kivo);cursor:pointer}
 .splash-home-indicator{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:134px;height:5px;z-index:2}.splash-home-indicator img{display:block;width:100%;height:100%;object-fit:contain}
 .language-pill{opacity:0;animation:fade-rise .4s ease-out .18s both}
 @keyframes k-blade-arrive{from{opacity:0;transform:translateX(-14px) scaleY(.75)}to{opacity:1;transform:translateX(0) scaleY(1)}}
@@ -15,5 +16,5 @@
 @keyframes fade-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes glow-breathe{from{opacity:.68}to{opacity:1}}
 @media(max-height:700px){.hero-content{top:23%;transform:scale(.85);transform-origin:top center}.bottom-actions{bottom:38px}}
-@media(max-width:393px){.splash-phone{width:100%;height:100dvh;border-radius:0}.language-pill{top:7%}.bottom-actions{bottom:max(62px,env(safe-area-inset-bottom) + 28px)}}
+@media(max-width:393px){.splash-phone{width:100%;height:100dvh;border-radius:0}.language-pill{top:7%}.bottom-actions{bottom:max(64px,env(safe-area-inset-bottom) + 28px)}}
 @media(prefers-reduced-motion:reduce){.splash-glow{animation:none}.k-mark-blade,.k-mark-upper,.k-mark-lower,.splash-wordmark,.tagline,.bottom-actions,.language-pill{animation:none;opacity:1;transform:none}}

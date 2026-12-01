@@ -10,10 +10,10 @@ const copy = {
       raceMap: 'Explore as provas no mapa e encontre a largada ideal para voc\u00ea.',
       shareTemplate: 'Deixe seus melhores treinos com a sua cara usando modelos Pro.',
     },
-    annual: 'Anual', annualPrice: 'R$ 99,90 / ano', annualMonthly: 'Equivale a R$ 8,33 por m\u00eas \u00b7 economia aproximada de 44%', annualTrial: '7 dias gr\u00e1tis',
-    monthly: 'Mensal', monthlyPrice: 'R$ 14,90 / m\u00eas', monthlyTrial: '3 dias gr\u00e1tis',
+    annual: 'Anual', annualPrice: 'R$ 99,90 / ano', annualMonthly: 'Equivale a R$ 8,33 por m\u00eas \u00b7 economia aproximada de 44%', annualTrial: 'Refer\u00eancia',
+    monthly: 'Mensal', monthlyPrice: 'R$ 14,90 / m\u00eas', monthlyTrial: 'Refer\u00eancia',
     featuresTitle: 'No Kivo Pro voc\u00ea tamb\u00e9m tem', features: ['Provas ilimitadas e alertas de novas corridas', 'Widget e lembretes estrat\u00e9gicos', 'Metas de pace e treinos intervalados', 'Hist\u00f3rico completo e integra\u00e7\u00f5es com rel\u00f3gios', 'Modelos exclusivos para compartilhar'],
-    unavailable: 'Assinaturas ainda n\u00e3o est\u00e3o conectadas neste prot\u00f3tipo.', close: 'Continuar no Free',
+    unavailable: 'Pre\u00e7os de refer\u00eancia; n\u00e3o h\u00e1 compra, renova\u00e7\u00e3o ou teste gr\u00e1tis ativo neste prot\u00f3tipo.', close: 'Continuar no Free',
   },
   en: {
     back: 'Back', title: 'Get ready for every race with Kivo Pro',
@@ -23,10 +23,10 @@ const copy = {
       raceMap: 'Explore races on the map and find your next starting line.',
       shareTemplate: 'Make your best workouts yours with Pro templates.',
     },
-    annual: 'Annual', annualPrice: 'R$ 99.90 / year', annualMonthly: 'Equivalent to R$ 8.33 per month \u00b7 about 44% savings', annualTrial: '7 days free',
-    monthly: 'Monthly', monthlyPrice: 'R$ 14.90 / month', monthlyTrial: '3 days free',
+    annual: 'Annual', annualPrice: 'R$ 99.90 / year', annualMonthly: 'Equivalent to R$ 8.33 per month \u00b7 about 44% savings', annualTrial: 'Reference',
+    monthly: 'Monthly', monthlyPrice: 'R$ 14.90 / month', monthlyTrial: 'Reference',
     featuresTitle: 'Kivo Pro also includes', features: ['Unlimited races and new-race alerts', 'Widget and strategic reminders', 'Pace goals and interval workouts', 'Full history and watch integrations', 'Exclusive sharing templates'],
-    unavailable: 'Subscriptions are not connected in this prototype yet.', close: 'Stay on Free',
+    unavailable: 'Reference prices only; no purchase, renewal, or free trial is active in this prototype.', close: 'Stay on Free',
   },
 };
 
@@ -38,8 +38,8 @@ export default function SubscriptionPaywall({ language = 'pt', reason = 'secondR
   const annualMonthly = language === 'en'
     ? `Equivalent to ${brl(KIVO_PRICING.annualMonthlyEquivalentBRL)} per month \u00b7 about 44% savings`
     : `Equivale a ${brl(KIVO_PRICING.annualMonthlyEquivalentBRL)} por m\u00eas \u00b7 economia aproximada de 44%`;
-  const annualTrial = language === 'en' ? `${KIVO_PRICING.annualTrialDays} days free` : `${KIVO_PRICING.annualTrialDays} dias gr\u00e1tis`;
-  const monthlyTrial = language === 'en' ? `${KIVO_PRICING.monthlyTrialDays} days free` : `${KIVO_PRICING.monthlyTrialDays} dias gr\u00e1tis`;
+  const annualTrial = text.annualTrial;
+  const monthlyTrial = text.monthlyTrial;
   return <main className="subscription-screen"><section className="subscription-phone">
     <button className="subscription-back" onClick={onBack} aria-label={text.back}>&lsaquo;</button>
     <span className="subscription-brand">KIVO <b>PRO</b></span>

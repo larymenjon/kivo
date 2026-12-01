@@ -1,6 +1,4 @@
 import escrita from '../assets/images/escrita.svg';
-import globe from '../assets/images/globe.svg';
-import arrowDown from '../assets/images/arrow-down.svg';
 import homeIndicator from '../assets/images/home-indicator.svg';
 import { translateNode, useLocale } from '../i18n';
 import './SplashScreen.css';
@@ -12,9 +10,9 @@ export default function SplashScreen({ onStart }) {
       <section className="splash-phone" aria-label="Kivo">
         <div className="splash-glow" />
         <div className="language-pill">
-          <img src={globe} alt="" className="flag" />
+          <svg className="flag" viewBox="0 0 24 24" fill="none" stroke="#2eeda8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
           <span className="lang-text">{language === 'en' ? 'EN' : 'PT'}</span>
-          <img src={arrowDown} alt="" className="arrow" />
+          <svg className="arrow" viewBox="0 0 24 24" fill="none" stroke="#8b909c" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </div>
         <div className="hero-content">
           <svg className="splash-symbol" viewBox="0 0 132.72 117.6" aria-hidden="true">

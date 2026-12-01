@@ -1,12 +1,52 @@
+@font-face {
+  font-family: 'Urbanist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/urbanist-latin-wght-normal.woff2') format('woff2-variations'),
+       url('./assets/fonts/urbanist-latin-wght-normal.woff2') format('woff2');
+}
+
+/* Design system Kivo (Figma, página 03) */
+:root {
+  --font-kivo: 'Urbanist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --kivo-turquesa: #14f0c6;
+  --kivo-verde: #5cf79c;
+  --kivo-medio: #2eeda8;
+  --kivo-texto-no-verde: #06130e;
+  --kivo-gradiente: linear-gradient(90deg, #14f0c6, #5cf79c);
+
+  --kivo-fundo: #0a0b0f;
+  --kivo-superficie-1: #14161b;
+  --kivo-superficie-2: #1c1f26;
+  --kivo-borda: #262a33;
+  --kivo-texto-2: #8b909c;
+  --kivo-texto: #ffffff;
+
+  --kivo-ambar: #ffc24d;
+  --kivo-vermelho: #ff5c5c;
+
+  /* Brilho verde radial no topo das telas (elipse 620x460, centro em x 200, y -70, 26%) */
+  --kivo-brilho-topo: radial-gradient(ellipse 310px 230px at 50% -70px, rgba(46, 237, 168, .26), rgba(46, 237, 168, 0) 100%);
+}
+
 body {
   margin: 0;
   padding: 0;
-  background: #0a0b0f;
-  color: #fff;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--kivo-fundo);
+  color: var(--kivo-texto);
+  font-family: var(--font-kivo);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }
 
 #root {

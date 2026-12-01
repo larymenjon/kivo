@@ -1,6 +1,7 @@
 import simbolo from '../assets/images/simbolo.svg';
 import { translateNode, useLocale } from '../i18n';
 import './LoginScreen.css';
+import './LoginLegal.css';
 
 function BackIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" /></svg>;
@@ -14,7 +15,7 @@ function LockIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>;
 }
 
-export default function LoginScreen({ onBack, onLogin }) {
+export default function LoginScreen({ onBack, onLogin, onLegal }) {
   const language = useLocale();
   return translateNode((
     <main className="login-screen">
@@ -22,7 +23,7 @@ export default function LoginScreen({ onBack, onLogin }) {
         <button className="login-back" aria-label="Voltar" onClick={onBack}><BackIcon /></button>
         <img className="login-logo" src={simbolo} alt="Kivo" />
         <h1>Bem-vinda ao Kivo</h1>
-        <p className="login-subtitle">Entre para salvar seus treinos, metas e provas.</p>
+        <p className="login-subtitle">Demonstração: o login não cria conta nem envia seus dados.</p>
 
         <div className="social-login">
           <button type="button" className="social-button" onClick={onLogin}><strong className="google-mark">G</strong>Continuar com Google</button>
@@ -34,7 +35,7 @@ export default function LoginScreen({ onBack, onLogin }) {
         <label className="login-field password-field"><LockIcon /><span><small>Senha</small><input type="password" placeholder="••••••••" /></span></label>
         <button type="button" className="forgot-password">Esqueci minha senha</button>
         <button type="button" className="login-submit" onClick={onLogin}>Entrar</button>
-        <p className="login-terms">Ao continuar você aceita os Termos de Uso e a Política de Privacidade.</p>
+        <p className="login-terms">Consulte os <button type="button" onClick={() => onLegal('terms')}>Termos de Uso</button> e a <button type="button" onClick={() => onLegal('privacy')}>Política de Privacidade</button>. Ambos são rascunhos; não há cadastro neste protótipo.</p>
         <div className="login-home-indicator" />
       </section>
     </main>

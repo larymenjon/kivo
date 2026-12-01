@@ -1,9 +1,15 @@
 import { useState } from 'react';
 import { translateNode, useLocale } from '../i18n';
 import simbolo from '../assets/images/simbolo.svg';
-import locationPin from '../assets/images/location-pin.svg';
-import flame from '../assets/images/flame.svg';
 import './Onboarding.css';
+
+function PinIcon() {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="#5cf79c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>;
+}
+
+function FlameIcon() {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="#06130e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>;
+}
 
 const pages = [
   { badge: '8 corridas perto de você', title: 'Encontre sua próxima largada', description: 'Busque corridas pela data e pela distância, marque no calendário e o Kivo faz a contagem até o dia da prova.', feature: 'Meia Maratona de SP', detail: 'faltam 12 dias · 21K' },
@@ -38,8 +44,8 @@ export default function Onboarding({ onComplete, initialPage = 0 }) {
             <path className="route-line" d="M64 318 77 124 162 107 172 177 249 196 275 118 300 227 217 253 154 292 88 316"/>
             <circle cx="64" cy="318" r="8" className="route-start"/><circle cx="88" cy="316" r="7" className="route-end"/>
           </svg>
-          <div className="nearby-badge"><img src={locationPin} alt=""/><span>{page.badge}</span></div>
-          <div className="race-card"><span className="race-icon"><img src={flame} alt="" /></span><span className="race-copy"><strong>{page.feature}</strong><small>{page.detail}</small></span></div>
+          <div className="nearby-badge"><PinIcon /><span>{page.badge}</span></div>
+          <div className="race-card"><span className="race-icon"><FlameIcon /></span><span className="race-copy"><strong>{page.feature}</strong><small>{page.detail}</small></span></div>
         </div>
         <h1 className="main-title">{page.title}</h1>
         <p className="description">{page.description}</p>
